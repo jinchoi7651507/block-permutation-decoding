@@ -4,7 +4,7 @@ This repository holds the code and the outputs behind the paper "Common decoding
 
 **In short.** When training and test trials come from the same recording blocks, the permutation rules that decoding toolboxes ship and teach call labels with no information decodable in most tests, and the toolboxes run as shipped call about one in five decodable with one block of each class per run. Permuting the labels of all trials together, block by block, and refitting the decoder stays near the nominal 5% when conditions are assigned to blocks at random. The test is provided as a function in `blockperm/` (`pip install blockperm`), with a two-minute demo that runs in the browser ([Colab](https://colab.research.google.com/github/jinchoi7651507/block-permutation-decoding/blob/main/blockperm/examples/blockperm_demo.ipynb)).
 
-To use the test, see [Using the test](#using-the-test); to check the results, see [How to reproduce](#how-to-reproduce) and `REPRODUCE.md`. First run: `pip install -r requirements/quick-path.txt` (Python 3.12), then `REPRODUCE.md` §1 and §2 (10 to 25 minutes, no data download).
+To use the test, see [Using the test](#using-the-test); to check the results, see [How to reproduce](#how-to-reproduce) and `REPRODUCE.md`. First run: `pip install -r requirements/quick-path-lock.txt` (Python 3.12), then `REPRODUCE.md` §1 and §2 (10 to 25 minutes, no data download).
 
 *Archived at https://doi.org/10.5281/zenodo.24008938.*
 
@@ -50,10 +50,10 @@ Install with `pip install ./blockperm` (Python 3.10 or later), or `pip install b
 | Group-level tests on shared-block splits | t-test 100%; null built from the block permutation test 4–7% (shared-block splits) | `analyses/step2b-eeg/results/summary_2b.md`, `analyses/step2-comparison/results/allen_summary.md` | §2 |
 | Power of the block permutation test; size-adjusted power of the other tests (EEG post hoc) | 7% and 66% (simulation); size-adjusted, simulation: binomial test 7% and 67% against 6% and 62% for the block permutation test, the other tests 5%; EEG 88–93% for the trial-level tests and 57% for training-label permutation, against 85% | `analyses/step2-comparison/results/sim_summary.json` (`power`: power), `analyses/step2-comparison/results/size_adjusted_exact.json` (size-adjusted power), `analyses/step2b-eeg/results/summary_2b.json` | §2 |
 | Fig. 2b: IBL, fake block sequences | 70% against 5% | `analyses/step3-ibl/runs/SUMMARY.md` | §2 |
-| Fig. 2b: IBL, real block structure | 884 of 1,359 verdicts differ (65%) | as above | §2 |
+| Extended Data Fig. 7a: IBL, real block structure | 884 of 1,359 verdicts differ (65%) | as above | §2 |
 | Post hoc: block-design fMRI (Haxby et al. 2001) | shared blocks: trial-level permutation 90%, training-label permutation 91%, block permutation test 8% (detrended) | `analyses/step4-fmri-haxby/results/summary.md` | §2 |
 | Post hoc: wearable sensors (PAMAP2) | shared blocks: 100%, 100%, 5% | `analyses/step5-pamap2/results/summary.md` | §2 |
-| GroupKFold fold map differs between platforms (post hoc) | fold maps of the two processors (Supplementary Table 3) | `analyses/foldmap/RESULT.md`, `analyses/foldmap/REPLICATE-CHECK.md` | §2 |
+| GroupKFold fold map differs between platforms (post hoc) | fold maps of the two processors (Supplementary Table 2) | `analyses/foldmap/RESULT.md`, `analyses/foldmap/REPLICATE-CHECK.md` | §2 |
 
 Every number in the paper is traced to a file and key in `NUMBERS.md`.
 
@@ -78,14 +78,13 @@ Every number in the paper is traced to a file and key in `NUMBERS.md`.
 | Extended Data Fig. 8a, b | reanalyses of Jahn et al. (2024) and Klee et al. (2026) | `step6-reanalysis-cell/vm-out-a2/` (`a2-out.tgz`, `summary.md`), `step6b-reanalysis-sciadv/out/` (`tests.json`, `SUMMARY.md`) |
 | Extended Data Fig. 9 | fixed block orders | `step2-comparison/results/sim_summary.md`, `add3_summary.md`; `step2b-eeg/results/summary_2b.md` |
 | Extended Data Fig. 10 | power and size-adjusted power (EEG graded control post hoc) | `step2-comparison/results/sim_summary.json` (`power`: power), `step2-comparison/results/size_adjusted_exact.json` (size-adjusted power), `step2b-eeg/results/summary_2b.json` (`size_adjusted_power_pos_graded`) |
-| Supplementary Note 1 | the earlier mouse analysis (outputs only) | `trackA-std/results/results.json` (rerun), `trackA-std/first-run/results/results.json` (first run) |
-| Supplementary Note 2, Table 2 | practice survey | `practice-survey/` (`SUMMARY.md`, `coding_final.csv`, `random-assignment-coding.csv` (random assignment of the decoded condition; post hoc), `AUDIT-AUTO-EXCLUSIONS.md`) |
+| Supplementary Note 1 | the earlier mouse analysis (outputs only) | `trackA-std/results/results.json` (rerun) |
+| Supplementary Note 2, Table 1 | practice survey | `practice-survey/` (`SUMMARY.md`, `coding_final.csv`, `random-assignment-coding.csv` (random assignment of the decoded condition; post hoc), `AUDIT-AUTO-EXCLUSIONS.md`) |
 | Supplementary Note 3 | alpha-power slope over the EEG session (post hoc) | `step2b-eeg/results/alpha_slope.json` |
-| Supplementary Note 4, Table 3 | runs with one class; the two platforms | `step2-comparison/results/sim_summary.json` (cell c000), `step2-comparison/runs_add3/tools/SUMMARY-TOOLS.md`, `step2b-eeg/results/summary_2b.json`, `step2-comparison/equiv/EQUIV-PLATFORM.txt`; `foldmap/` |
-| Supplementary Note 5, Table 4 | predicted false-positive rate of the binomial test | `step1-decomposition/results/results.md` (block-number sweep) |
-| Supplementary Note 6, Table 5 | the tests against established methods | the cells above |
-| Supplementary Note 7, Table 6 | block-design fMRI and wearable sensors (post hoc) | `step4-fmri-haxby/results/summary.md`, `step5-pamap2/results/summary.md` |
-| Supplementary Table 1 | post hoc analyses and the changes that altered a result | run logs inside the run archives; `trackA-std/RERUN.md`; `step6b-reanalysis-sciadv/out/gate-fixes/` |
+| Supplementary Note 4, Table 2 | runs with one class; the two platforms | `step2-comparison/results/sim_summary.json` (cell c000), `step2-comparison/runs_add3/tools/SUMMARY-TOOLS.md`, `step2b-eeg/results/summary_2b.json`, `step2-comparison/equiv/EQUIV-PLATFORM.txt`; `foldmap/` |
+| Supplementary Note 5, Table 3 | predicted false-positive rate of the binomial test | `step1-decomposition/results/results.md` (block-number sweep) |
+| Supplementary Note 6, Table 4 | the tests against established methods | the cells above |
+| Supplementary Note 7, Table 5 | block-design fMRI and wearable sensors (post hoc) | `step4-fmri-haxby/results/summary.md`, `step5-pamap2/results/summary.md` |
 
 ### Names used in the files
 
@@ -127,7 +126,7 @@ Every number in the paper is traced to a file and key in `NUMBERS.md`.
 
 ## How to reproduce
 
-Install the quick-path environment first (`pip install -r requirements/quick-path.txt`, Python 3.12). Then rebuild every summary and figure from the shipped files and compare them with the shipped ones (`REPRODUCE.md` §2, 10 to 25 minutes depending on the machine). Full runs need the public data; the simulation grid, the toolboxes, the EEG analysis and the IBL analysis each ran on one cloud machine for 5 to 14 hours (`REPRODUCE.md` §3). Versions and machines are in `ENVIRONMENT.md`.
+Install the quick-path environment first (`pip install -r requirements/quick-path-lock.txt`, Python 3.12). Then rebuild every summary and figure from the shipped files and compare them with the shipped ones (`REPRODUCE.md` §2, 10 to 25 minutes depending on the machine). Full runs need the public data; the simulation grid, the toolboxes, the EEG analysis and the IBL analysis each ran on one cloud machine for 5 to 14 hours (`REPRODUCE.md` §3). Versions and machines are in `ENVIRONMENT.md`.
 
 ## Repository layout
 
@@ -160,10 +159,10 @@ The folders `step1-decomposition` to `step3-ibl` each hold code (`code/`) and ou
 | `step2-comparison/runs/CELLS.json`, `runs_add3/CELLS-ADD3.json` | the lists of simulation cells |
 | `step2b-eeg/eligibility/` | participant eligibility and the seeded draw (`SUBJECTS.txt`, replacement orders, pilot and equivalence subjects, `lemon_eligibility.json`, BrainVision marker files, data-terms check, download and run logs) |
 | `step2b-eeg/runs/` | preprocessing records and feature manifest, the graded-control pilots, and the laptop-cloud equivalence check (`EQUIV-2b.txt`) |
-| `step3-ibl/budget/`, `pilot-attempt-2/runs/BUDGET-META.json` | the price and exchange-rate records and the timing-pilot input behind the cost limit of the IBL run (Supplementary Table 1) |
+| `step3-ibl/budget/`, `pilot-attempt-2/runs/BUDGET-META.json` | the price and exchange-rate records and the timing-pilot input behind the cost limit of the IBL run |
 | `step3-ibl/meta/region_info.csv` | pinned copy of the brain-wide map region table, with its SHA-256 |
 | `step6-reanalysis-cell/` (files outside `code/` and `vm-out*/`) | checks of the shared files and of the fetch script (`a2-gatefile-check.out`, `fetch-refusal-check.out`); the gate log (`gate-run1.log`); the output of `code/test_run_cell_a3.py` (`test_run_cell_a3.out`); Zenodo member lists (`*.tsv`); `authors-code/FETCHED.txt`; `note_tables.py`, which prints `vm-out-a2/note_tables.out` and `vm-out-a3/note_tables.out` |
-| `step6b-reanalysis-sciadv/out/gate-fixes/` | the two fixes of the port (Supplementary Table 1) |
+| `step6b-reanalysis-sciadv/out/gate-fixes/` | the two fixes of the port |
 | `step6b-reanalysis-sciadv/out/gate-runs/`, `out/fields.txt`, `out/tests.partial.json` | a copy of every gate run; the fields found in the data members; the resume file of the test stage |
 | `step6-reanalysis-cell/code/run_data_a2.sh`, `run_data_a3.sh`, `run_data_a3b.sh` | the scripts that ran `run_cell_a2.py` and `run_cell_a3.py` on the cloud machine |
 | `step2-comparison/gcp/requirements-step2.txt`, `step2b-eeg/gcp/requirements-2b.txt` | the packages installed on the cloud machines (the same as `requirements/step2-cloud.txt` and `step2b-cloud.txt`) |

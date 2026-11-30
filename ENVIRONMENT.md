@@ -23,7 +23,7 @@ All analyses are Python except the two toolboxes run as shipped (CoSMoMVPA in Oc
 
 ```sh
 python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements/quick-path.txt   # numpy 2.5.4, scipy 1.18.1, scikit-learn 1.7.2, pandas 2.3.3, h5py 3.16.0, matplotlib 3.10.9, pytest
+pip install -r requirements/quick-path-lock.txt   # numpy 2.5.4, scipy 1.18.1, scikit-learn 1.7.2, pandas 2.3.3, h5py 3.16.0, matplotlib 3.10.9, pytest
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 ```
 

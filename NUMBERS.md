@@ -32,7 +32,7 @@ Paths are relative to `analyses/`. Rule names: P1 binomial test of held-out accu
 | EEG fixed orders 95% (first half against second half), 29% (runs of four blocks) | fixed_half 94.7; fixed_aabb 28.9 (S-main) | `step2b-eeg/results/summary_2b.md` (fixed_half/main, fixed_aabb/main, P5) |
 | separate training and test blocks: fixed decoder 3–6% (Supplementary Note 6) | sep24 blk_fixed 2.6–5.9 | `step1-decomposition/results/results.md` (sep24) |
 | separate training and test blocks: trial-level tests about a quarter (Fig. 1b; Extended Data Fig. 1; Supplementary Note 6) | sep24 binom 19.3–30.3, trl_rerun 22.7–30.3 | `step1-decomposition/results/results.md` (sep24) |
-| separate training and test blocks: the block permutation test 4–6% | sep24 blk_rerun 3.8–6.0 (five decoders) | `step1-decomposition/results/results.md` (sep24) |
+| separate training and test blocks: the block permutation test near 5% | sep24 blk_rerun 3.8–6.0 (five decoders) | `step1-decomposition/results/results.md` (sep24) |
 | Fig. 1b: binomial test 24.4%, trial-level permutation 25.6%, block permutation with the decoder fixed 4.9%, block permutation test 3.8% | sep24 lr_topk: binom 24.4, trl_rerun 25.6, blk_fixed 4.9, blk_rerun 3.8 | `step1-decomposition/results/results.json` (`new/std6`, `sep24/lr_topk/*`); `figures/figures_values.txt` (Fig1b) |
 | circular-shift null 5% and 15% (random blocks), 35% (half-session split) (Supplementary Notes 2 and 6, Extended Data Fig. 1c; iid 2.8 is not a block scheme) | circ_rerun sel: iid 2.8, shared24 5.1, shared 15.1, segment 35.1 | `step1-decomposition/results/results.md` |
 | whole blocks held out: trial-level training-label permutation 7–14% | sep24 trn_trl 7.0–14.3 | `step1-decomposition/results/within_train.md` |
@@ -67,7 +67,7 @@ Paths are relative to `analyses/`. Rule names: P1 binomial test of held-out accu
 | primary contrasts 82.2 (73.9–90.0) and 95.0 (91.2–97.9) points; 6 of 6 and 8 of 8 subjects | E4, E5 | each step's `results/summary.md`, primary contrast |
 | leave one run out: tutorial rules 10.6–17.8% | P3, P4 under split run, detrended and raw | `step4-fmri-haxby/results/summary.md` |
 | whole blocks held out: 17–23% (detrended fMRI), 0.6–1.7% (raw fMRI), training-label 34% (sensors) | split block cells | both summaries |
-| Supplementary Table 6 | every cell with labels with no information | both summaries |
+| Supplementary Table 5 | every cell with labels with no information | both summaries |
 | 6 and 8 participants; 307–675 voxels; 1,264–2,235 windows | inclusion records | `step4-fmri-haxby/runs/prepare.log`, `step5-pamap2/runs/prepare.log` |
 
 ## Supplementary Note 2 (survey) and figure legends: further numbers
@@ -77,6 +77,7 @@ Paths are relative to `analyses/`. Rule names: P1 binomial test of held-out accu
 | 179 flagged by a broader keyword screen; 11 read; 7 reasons corrected | sensitivity check | `practice-survey/SCREENING-NOTE.md` |
 | κ 0.86 (test), 1.00 (refit), 0.64 (unit selection); raw agreement 0.93–1.00 | agreement table | `practice-survey/SUMMARY.md` |
 | 14 of 14 shared splits, Clopper–Pearson 95% 77–100%; 11 of 14 at risk, Wilson 52–92% | C1, at-risk outcome; intervals computed from the counts | `practice-survey/SUMMARY.md` |
+| SN 2: the recode raised the count from 10 to 11 | PMC12873149, C2: unclear before the recode, binomial or parametric after | `practice-survey/coding_final.csv` (row PMC12873149); `practice-survey/SUMMARY.md` |
 | 0 of 40 wrongly excluded; Wilson upper bound 8.8%, about 150 of 1,698 | audit | `practice-survey/AUDIT-AUTO-EXCLUSIONS.md` |
 | 140 of 140 quotes found (first, strict pass 107 of 140) | quote check | `practice-survey/quote_check.md` |
 | SN 7: 12 runs (11 for one participant), 30 assignments per participant, 55 features, one sensor participant excluded (42 windows, fewer than 480) | inclusion records; `N_ASSIGN` | `step4-fmri-haxby/runs/prepare.log`, `step4-fmri-haxby/code/run_haxby.py`, `step5-pamap2/runs/prepare.log` |
@@ -90,16 +91,14 @@ Paths are relative to `analyses/`. Rule names: P1 binomial test of held-out accu
 | Number | Value in the source | Source |
 |---|---|---|
 | SN 1: 16.5 (14.8–18.0), 12.5 (10.8–14.2), 43%, 28.9, 6.3 (5.5–7.3), 96%, 26.5% (20.6–32.7), 3.8% (0.8–7.2) | the rerun: `P1/good/new/std6` (`g_null`, `d`, `m3_branch`, `g_const`), `P2/std6/delta`, `P3/std6/p_lt05`, `C/std6` (`random_blocks/q2_p`, `random_blocks/block_p`) | `trackA-std/results/results.json` |
-| Supplementary Table 1 (rerun of the earlier mouse analysis): first run 15.7 and 6.0 | `P1/good/new/std6/g_null`, `P2/std6/delta` | `trackA-std/first-run/results/results.json` |
 | SN 3: slope median +0.0045 (range −0.059 to +0.084; 14 of 38 negative), −0.0016 and +0.0101 within states, Spearman 0.10 (−0.23 to 0.41) and −0.07 (−0.39 to 0.26) | `summary` | `step2b-eeg/results/alpha_slope.json`, computed by `step2b-eeg/code/posthoc_alpha_slope.py` |
 | SN 4: 47% of balanced assignments leave a run with one class | 438 of 924 (47.4%) | arithmetic over the 924 balanced assignments of 12 blocks in four runs of three |
 | SN 4: 461 of 1,000 failed; 97% of the other 539; 52% counting failures; 0.6% for the block permutation test on the same 539 | P3 error share 46.1, 97.2, 52.4; P5 0.6 | `step2-comparison/results/sim_summary.json` (cell c000, `P3`, `P5_on_same_reps`) |
 | SN 4: CoSMoMVPA stopped in 238 of 500; 16–18% over the 262 others | L1 | `step2-comparison/runs_add3/tools/SUMMARY-TOOLS.md` |
 | SN 4: EEG runs lacking a class 28%; 70%; 50% counting failures | P3 error share 28.3, 70.4, 50.2 | `step2b-eeg/results/summary_2b.json` (balanced/main/main/cleaned_s5) |
-| SN 4: 38,431 simulations in 76 cells; identical p 58–93% | equivalence check (identical p 57.8–93.4% by test) | `step2-comparison/equiv/EQUIV-PLATFORM.txt` |
-| Supplementary Table 3 | fold maps | `foldmap/RESULT.md` |
+| Supplementary Table 2 | fold maps | `foldmap/RESULT.md` |
 | SN 4: on the two platforms the rates agreed within 2.6 points | largest difference 2.6 points over the 76 shared cells (38,431 simulations) | `step2-comparison/runs_laptop.tgz` against `runs_cloud.tgz` (`REPRODUCE.md` §2) |
-| SN 5 and the main text: Supplementary Table 4 (all rows); ρ 0.77 against 0.48 | block-number sweep (ρ cross-fit 0.774, held-out 0.480) | `step1-decomposition/results/results.md` |
+| SN 5 and the main text: Supplementary Table 3 (all rows); ρ 0.77 against 0.48 | block-number sweep (ρ cross-fit 0.774, held-out 0.480) | `step1-decomposition/results/results.md` |
 
 ## Numbers stated only in the Methods
 | Number | Value in the source | Source |
@@ -113,7 +112,7 @@ Paths are relative to `analyses/`. Rule names: P1 binomial test of held-out accu
 | IBL: 459 sessions of 139 mice; 335 finished, 106 skipped, 18 errors; 325 sessions with regions | completed prefix and denominators | `step3-ibl/runs/ORDER.json` (`n_sessions`, `n_mice`), `step3-ibl/runs/SUMMARY.md`; sessions with regions and the 47 worker row files in `step3-ibl/runs_ibl.tgz` |
 | IBL: 20 fake block sequences per session; one pool of 220 pseudosessions | `range(20)`, `pseudo_pool(..., n=220)` | `step3-ibl/code/run_ibl.py` |
 | IBL realism check: KS 0.06, permutation p 0.14 | ks 0.0602, ks_perm_p 0.1409 | `step3-ibl/runs/REALISM.json` |
-| 40 automatic exclusions checked, none wrongly excluded (Wilson 0–8.8%) | 0 of 40 (language-model audit) | `practice-survey/AUDIT-AUTO-EXCLUSIONS.md` |
+| 40 automatic exclusions checked, none wrongly excluded (Wilson 0–8.8%) | 0 of 40 | `practice-survey/AUDIT-AUTO-EXCLUSIONS.md` |
 
 ## Reanalyses of published studies
 | Number | Value in the source | Source |
@@ -134,10 +133,9 @@ Paths are relative to `analyses/`. Rule names: P1 binomial test of held-out accu
 | Extended Data Fig. 8b: 100,000 random combinations of the per-mouse trial-level nulls | as stated | `figures/make_ed_figures.py`, `ed8()` |
 | Klee et al. (2026): 20 arrangements per mouse, 10 distinct scores, smallest group p 10^-6 (Methods) | C(6,3) = 20, class swap gives 10 ("of 10"); smallest possible 1e-06 | arithmetic; `step6b-reanalysis-sciadv/out/SUMMARY.md` |
 | Klee et al. (2026): self-paced drift decoding above chance in 3 of 6 mice (Methods) | self first vs last p < 0.05 in mice 1, 3 and 4 | `step6b-reanalysis-sciadv/out/SUMMARY.md` (Controls) |
-| Supplementary Table 1: 8 of 30 sessions (rerun) | as stated | `trackA-std/RERUN.md` |
 | SN 2: random assignment, 1 random, 3 constrained, 8 fixed, 1 animal-determined, 1 not stated | counts of the author-checked column | `practice-survey/random-assignment-coding.csv` |
 | SN 5: 9 of 10 rows inside the interval, about 3 points, formula 0.3–5.4 points | recomputed from the table | `step1-decomposition/results/results.md` |
 | SN 6: EEG, labels assigned within one eye state 93%, labels on 120-s blocks 96% | as stated | `step2b-eeg/results/summary_2b.md` |
 | Extended Data Fig. 5 (not quoted in the text): labels varying trial by trial without slow drift, CoSMoMVPA 6.2%, PyMVPA training-label rule 10–12% | as stated | `step2-comparison/runs_add3/tools/SUMMARY-TOOLS.md` |
-| Jahn et al. (2024): a mean of three to four blocks per color bin (main text; Extended Data Fig. 8a) | G10: LIP 3.42, FEF 3.40, LPFC 3.35 | `step6-reanalysis-cell/vm-out-a2/a2-out.tgz` (`out-a2/gate.json`, `extra.blocks_per_bin_true`) |
+| Jahn et al. (2024): a mean of three to four blocks per color bin (main text; Extended Data Fig. 8a) | `extra`: LIP 3.42, FEF 3.40, LPFC 3.35 | `step6-reanalysis-cell/vm-out-a2/a2-out.tgz` (`out-a2/gate.json`, `extra.blocks_per_bin_true`) |
 | SN 6: 100% of runs with random folds, 54% with contiguous folds (simulated block variable) | a value of the cited paper, not an output of this repository | Harris (2020), Fig. 8 and its text |

@@ -1,6 +1,6 @@
 # How to reproduce
 
-Commands run from the repository root unless a `cd` is shown. Environment in `ENVIRONMENT.md` (quick path: Python 3.12 with `pip install -r requirements/quick-path.txt`, or `requirements/quick-path-lock.txt` with every package pinned). The command blocks are bash. Runtimes are for the laptop in `ENVIRONMENT.md`.
+Commands run from the repository root unless a `cd` is shown. Environment in `ENVIRONMENT.md` (quick path: Python 3.12 with `pip install -r requirements/quick-path-lock.txt`, every package pinned). The command blocks are bash. Runtimes are for the laptop in `ENVIRONMENT.md`.
 
 Rule names used in the outputs: P1 binomial test of held-out accuracy; P2 trial-level permutation with refit (scikit-learn `permutation_test_score`); P3 trial-level permutation within runs (CoSMoMVPA tutorial rule); P4 training labels permuted, refit (PyMVPA tutorial); P5 the block permutation test (all labels permuted by block, refit).
 
@@ -195,7 +195,7 @@ Needs h5py (`trackA-std/requirements.txt`). `<nwb folder>` is an absolute path. 
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses"
+cd "$RERUN/analyses" || exit 1
 python trackA-std/code/download_sessions.py --dir "<nwb folder>" --only all
 diff <(sort "<nwb folder>"/MANIFEST.sha256) <(sort trackA-std/MANIFEST.sha256) && echo "data as in the manifest"
 cd step1-decomposition && rm -f runs/rows*.jsonl runs/within_train_rows*.jsonl && cd code
@@ -216,7 +216,7 @@ Then §2 (step 1). The summaries report the compute used: 8.6 core-hours for `de
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses"
+cd "$RERUN/analyses" || exit 1
 cd step2-comparison && find runs -name '*.jsonl' -delete && rm -rf runs_allen runs_add3/*.jsonl runs_add3/tools
 PY=$(which python) WORKERS="<n>" bash code/cloud_chain.sh       # Linux; every cell, the power pilot, the δ choice, the power cells
 cd code && for k in 0 1 2 3 4 5; do python allen_cells.py --dir "<nwb folder>" --out ../runs_allen/rows.w$k.jsonl --worker $k --of 6 & done; wait   # six workers, as in the reported run; <nwb folder>: the Allen download of the step 1 block
@@ -233,7 +233,7 @@ Needs MNE 1.13.2 (`pip install -r requirements/step2b-cloud.txt`). The download 
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"; : "${REPO:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses/step2b-eeg/code"
+cd "$RERUN/analyses/step2b-eeg/code" || exit 1
 rm -f ../runs/rows*.jsonl                                       # the shipped rows unpacked in §2; the runner skips jobs already in its output file
 LEMON_DIR="<raw folder>" bash download_eeg.sh                     # participants of ../eligibility/SUBJECTS.txt
 cmp ../eligibility/EEG-MANIFEST.sha256 "$REPO/analyses/step2b-eeg/eligibility/EEG-MANIFEST.sha256" && echo "data as in the manifest"
@@ -247,7 +247,7 @@ The last command above runs the balanced arm only, into its own folder. The repo
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses/step2b-eeg/code"
+cd "$RERUN/analyses/step2b-eeg/code" || exit 1
 for k in $(seq 0 55); do python run_2b.py --features "<features dir>" --subjects ../eligibility/SUBJECTS.txt --out ../runs/rows.w$k.jsonl --worker $k --of 56 & done; wait   # all arms, splits main, tool, block
 for k in $(seq 0 55); do python run_2b.py --features "<features dir>" --subjects ../eligibility/SUBJECTS.txt --sensitivity --out ../runs/rows_sens.w$k.jsonl --worker $k --of 56 & done; wait
 LEMON_DIR="<raw folder>" bash download_pilot2.sh && LEMON_DIR="<raw folder>" python preprocess.py --subjects ../eligibility/PILOT2-SUBJECTS.txt --out "<features dir>"   # the 5 subjects of the second graded-control pilot
@@ -268,7 +268,7 @@ Needs ONE-api 3.6.1, ibllib 4.1.0, scikit-learn 1.9.1 and the `brainwidemap` pac
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"; : "${REPO:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses/step3-ibl/code"
+cd "$RERUN/analyses/step3-ibl/code" || exit 1
 rm -rf ../runs/rows.w*.jsonl ../runs/claims ../runs/SUMMARY.md           # the shipped rows unpacked in §2
 python -c "from one.api import ONE; ONE(base_url='https://openalyx.internationalbrainlab.org', username='intbrainlab', password='international', silent=True)"   # the public IBL login, as in the scripts
 python prep_ibl.py order --out ../runs/ORDER.json && cmp ../runs/ORDER.json "$REPO/analyses/step3-ibl/runs/ORDER.json"
@@ -291,7 +291,7 @@ Use the quick-path environment with nibabel 5.3.2 added (`pip install -r require
 (
 export OMP_NUM_THREADS=1
 : "${RERUN:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses/step4-fmri-haxby/code"
+cd "$RERUN/analyses/step4-fmri-haxby/code" || exit 1
 python fetch_haxby.py --dir "<data>"/haxby                                   # MD5 against the server's MD5SUMS; writes MANIFEST.sha256
 diff "<data>"/haxby/MANIFEST.sha256 ../runs/MANIFEST-haxby.sha256 && echo "data as in the manifest"
 for i in 1 2 3 4 5 6; do python prepare_haxby.py --subject-dir "<data>"/haxby/subj$i --subject subj$i --out "<data>"/haxby/features; done
@@ -317,7 +317,7 @@ Step 6 ran on a Google Compute Engine c2d-highcpu-56 (Ubuntu 24.04, Python 3.12.
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses/step6-reanalysis-cell"
+cd "$RERUN/analyses/step6-reanalysis-cell" || exit 1
 python -I code/fetch_data.py "<root>"                                  # 460 listed members by range requests; each checked by CRC-32
 python -I code/run_cell_a2.py fetch-gate --extract-root "<root>"       # the gate file
 python -I code/run_cell_a2.py inspect --extract-root "<root>" --out out --cache
@@ -336,7 +336,7 @@ Step 6b ran on the laptop with 6 workers (about 7 h 20 min; `pip install -r requ
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses/step6b-reanalysis-sciadv"
+cd "$RERUN/analyses/step6b-reanalysis-sciadv" || exit 1
 curl -L -o Klee.zip "https://zenodo.org/records/16333867/files/Klee_ScienceAdv_data_code.zip?download=1"   # 3,572,288,274 bytes, md5 18c4429be98ed9595009292caf478ded
 unzip Klee.zip "Data Structures/Switching_2p_Struc_Main.mat" "Data Structures/Switching_Behav_Struc.mat" "Data Structures/clusters_fig2.mat" -d "<data>"   # CRC-32 in manifest-zenodo-16333867.tsv
 python code/run_reanalysis.py inspect --data-dir "<data>" --out out-new
@@ -353,7 +353,7 @@ To check the shipped outputs only (the quick-path environment is enough; from `a
 ```bash
 (
 : "${RERUN:?run the set-up line of section 3 first}"
-cd "$RERUN/analyses/practice-survey"
+cd "$RERUN/analyses/practice-survey" || exit 1
 python fetch_fulltext.py        # the 14 full texts from Europe PMC into fulltext/; compared with fulltext-MANIFEST.sha256 (records can be updated)
 python check_quotes.py          # strict pass: 107 of 140 quotes found (the others differ only in formatting); rewrites quote_check.md and quote_check.csv
 python check_quotes_alnum.py    # second pass, spaces and punctuation ignored: 140 of 140; rewrites its line in quote_check.md
